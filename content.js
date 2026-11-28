@@ -6,14 +6,14 @@ window.PORTFOLIO_CONTENT = {
   "toss": {
    "items": [
     {
-     "id": "v84ayxl",
+     "id": "qhxwycs",
      "type": "image",
      "name": "toss-resume.png",
      "src": "images/toss-resume.png",
      "x": 411,
      "y": 57,
      "w": 600,
-     "h": 850,
+     "h": 848,
      "rot": 0,
      "op": 1,
      "r": 0,
@@ -22,24 +22,24 @@ window.PORTFOLIO_CONTENT = {
      "bmode": "box",
      "bd": 16,
      "bc": "#f7f5ee",
-     "sh": 0.7
+     "sh": 0
     },
     {
      "id": "1tjab6i",
      "type": "image",
      "name": "toss-photo.jpg",
      "src": "images/toss-photo.jpg",
-     "x": 867,
-     "y": 121,
-     "w": 164,
-     "h": 211,
+     "x": 944,
+     "y": 94,
+     "w": 153,
+     "h": 197,
      "rot": 7.7,
      "op": 1,
      "r": 0,
      "with": false,
      "bon": true,
      "bmode": "box",
-     "bd": 8,
+     "bd": 6,
      "bc": "#ffffff",
      "sh": 0.3
     }

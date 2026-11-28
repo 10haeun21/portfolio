@@ -445,9 +445,11 @@
   const page = $('page'), art = $('pscale'), pcount = $('pcount'), eprops = $('eprops'), efile = $('efile'), emptyhint = $('emptyhint');
   const uid = () => Math.random().toString(36).slice(2, 9);
 
-  function load() {
-    let c = window.PORTFOLIO_CONTENT;
-    try { const d = JSON.parse(localStorage.getItem(DRAFT) || 'null'); if (d && d.envs) {
+  // 온라인(http·https)에서는 보기 화면은 항상 content.js, 편집 초안은 편집 모드에서만 사용. 내 컴퓨터 파일은 보기 화면에도 초안 적용
+  const ONLINE = /^https?:$/.test(location.protocol);
+  function load(useDraft) {
+    let c = window.PORTFOLIO_CONTENT && JSON.parse(JSON.stringify(window.PORTFOLIO_CONTENT));   // 편집해도 원본은 그대로 두도록 복사
+    try { const d = useDraft ? JSON.parse(localStorage.getItem(DRAFT) || 'null') : null; if (d && d.envs) {
       if (c && c.envs && c.tpl && d.tpl !== c.tpl) {   // content.js에 새로 추가된 폴더 레이아웃을, 초안에서 비어 있는 폴더에만 채움
         FOLDER.keys.forEach(k => { const f = c.envs[k], cur = d.envs[k]; if (f && f.items && f.items.length && !(cur && cur.items && cur.items.length)) d.envs[k] = JSON.parse(JSON.stringify(f)); });
         d.tpl = c.tpl;
@@ -458,11 +460,18 @@
     KEYS.forEach(k => { if (!c.envs[k] || !Array.isArray(c.envs[k].items)) c.envs[k] = { items: [] }; });
     return c;
   }
-  let content = load(), key = 'toss', cur = 0, editing = false, sel = null, s = 1, drag = null, lock = true;
+  let draftOn = !ONLINE;   // 지금 화면의 내용이 초안을 반영한 것인지
+  let content = load(draftOn), key = 'toss', cur = 0, editing = false, sel = null, s = 1, drag = null, lock = true;
   const elMap = {}, blobs = {};          // blobs: 이번 접속에서 고른 파일의 미리보기 주소(파일 이름 기준)
   const items = () => content.envs[key].items;
   const curItem = () => items().find(x => x.id === sel);
-  let pt; const persist = () => { clearTimeout(pt); pt = setTimeout(() => { try { localStorage.setItem(DRAFT, JSON.stringify(content)); } catch (e) {} }, 250); };
+  let pt = 0; const save = () => { clearTimeout(pt); pt = 0; try { localStorage.setItem(DRAFT, JSON.stringify(content)); } catch (e) {} };
+  const persist = () => { clearTimeout(pt); pt = setTimeout(save, 250); };
+  function useSource() {   // 온라인: 편집 모드를 오갈 때 내용을 바꿔 끼움
+    if (!ONLINE || draftOn === editing) return;
+    if (pt) save();        // 저장 대기 중인 편집 내용부터 초안에 저장
+    draftOn = editing; content = load(draftOn);
+  }
 
   // ---------- 그리기 ----------
   function applyStyle(el, e, hidden) {
@@ -539,7 +548,7 @@
     const el = document.createElement('div'); el.className = 'item'; el.dataset.id = e.id;
     if (e.type === 'text') { el.classList.add('text'); const t = document.createElement('div'); t.className = 'tx'; el.appendChild(t); elMap[e.id] = el; applyStyle(el, e, false); return el; }
     if (e.type === 'video' && !e.src) { el.classList.add('miss', 'slot'); el.textContent = '영상 자리'; elMap[e.id] = el; applyStyle(el, e, false); return el; }
-    const src = blobs[e.name] || e.src;
+    const src = (!ONLINE || editing) && blobs[e.name] || e.src;
     let m;
     if (e.type === 'video') { m = document.createElement('video'); m.loop = true; m.playsInline = true; m.preload = 'auto'; m.src = src; }
     else { m = document.createElement('img'); m.src = src; }
@@ -579,6 +588,7 @@
   }
   let vo = {}, vorder = [];   // 보기 모드에서 옮긴 위치 / 쌓임 순서 (저장 안 함)
   function render() {
+    useSource();
     vo = {}; vorder = items().map(e => e.id);
     art.innerHTML = ''; Object.keys(elMap).forEach(k => delete elMap[k]);
     items().forEach(e => art.appendChild(makeItem(e)));
@@ -702,7 +712,7 @@
   $('ereset').onclick = () => {
     if (!confirm('브라우저에 임시 저장된 편집 내용을 지우고, content.js에 저장된 내용으로 되돌릴까요?')) return;
     try { localStorage.removeItem(DRAFT); } catch (e) {}
-    content = load(); render();
+    clearTimeout(pt); pt = 0; content = load(draftOn); render();
   };
   $('eexit').onclick = () => setEditing(false);
 

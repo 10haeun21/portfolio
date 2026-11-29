@@ -428,7 +428,7 @@
 (function pages() {
   const AW = 1600, AH = 1000, DRAFT = 'portfolio-draft-v2';
   // 문서 이미지 속 폴더 → 세부내용페이지. 좌표는 FE_01.png 원본(2480×3508) 기준, 폴더 간격 408
-  const FOLDER = { env: 'sam2', file: 'FE_01.png', w: 2480, h: 3508, gap: 408,
+  const FOLDER = { env: 'sam2', file: /^FE_\d+\.(png|jpe?g|webp)$/i, w: 2480, h: 3508, gap: 408,
     keys: ['fe-watch6', 'fe-budsfe', 'fe-s23fe', 'fe-tabs9fe', 'fe-tabs10fe'], names: ['Watch 6', 'Buds FE', 'S23 FE', 'Tab S9 FE', 'Tab S10 FE'],
     d: 'M124 1871Q124 1851 144 1851H205C222 1851 230 1873.5 252 1873.5H388Q408 1873.5 408 1894V2070Q408 2090.5 387 2090.5H145Q124 2090.5 124 2070Z' };
   const KEYS = ['toss', 'sam1', 'sam2', ...FOLDER.keys];
@@ -555,7 +555,7 @@
     m.onerror = () => { el.classList.add('miss'); el.textContent = e.name + '\n(images 폴더에서 찾을 수 없어요)'; el.style.whiteSpace = 'pre-wrap'; };
     const bd = document.createElement('div'); bd.className = 'bdr'; el.appendChild(bd);
     el.appendChild(m); elMap[e.id] = el; applyStyle(el, e, false);
-    if (key === FOLDER.env && e.type === 'image' && e.name === FOLDER.file) el.appendChild(folderLayer(src));
+    if (key === FOLDER.env && e.type === 'image' && FOLDER.file.test(e.name)) el.appendChild(folderLayer(src));
     return el;
   }
   // 보기 모드는 들어가면 바로 소리와 함께 재생. 브라우저가 막으면 음소거로 재생(영상을 클릭하면 소리 켜짐). 편집 모드는 음소거

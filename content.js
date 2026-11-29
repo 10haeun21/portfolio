@@ -6,14 +6,14 @@ window.PORTFOLIO_CONTENT = {
   "toss": {
    "items": [
     {
-     "id": "hjo5iio",
+     "id": "gy6t4s9",
      "type": "image",
-     "name": "resume.png",
-     "src": "images/resume.png",
+     "name": "resume02.png",
+     "src": "images/resume02.png",
      "x": 410,
      "y": 58,
      "w": 600,
-     "h": 851,
+     "h": 849,
      "rot": 0,
      "op": 1,
      "r": 0,
@@ -22,7 +22,7 @@ window.PORTFOLIO_CONTENT = {
      "bmode": "box",
      "bd": 16,
      "bc": "#f7f5ee",
-     "sh": 0.7
+     "sh": 0
     },
     {
      "id": "ybi5a4t",
@@ -109,8 +109,8 @@ window.PORTFOLIO_CONTENT = {
      "type": "image",
      "name": "fold-kv-wide.jpg",
      "src": "images/fold-kv-wide.jpg",
-     "x": 951,
-     "y": 465,
+     "x": 878,
+     "y": 489,
      "w": 646,
      "h": 323,
      "rot": -5,
@@ -119,7 +119,7 @@ window.PORTFOLIO_CONTENT = {
      "with": false,
      "bon": true,
      "bmode": "box",
-     "bd": 10,
+     "bd": 8,
      "bc": "#ffffff",
      "sh": 0.3
     },
@@ -128,8 +128,8 @@ window.PORTFOLIO_CONTENT = {
      "type": "image",
      "name": "fold-kv-poster.jpg",
      "src": "images/fold-kv-poster.jpg",
-     "x": 1000,
-     "y": 513,
+     "x": 1026,
+     "y": 456,
      "w": 322,
      "h": 455,
      "rot": 3.4,
@@ -138,7 +138,7 @@ window.PORTFOLIO_CONTENT = {
      "with": false,
      "bon": true,
      "bmode": "box",
-     "bd": 10,
+     "bd": 8,
      "bc": "#f7f5ee",
      "sh": 0.35
     }
@@ -147,14 +147,14 @@ window.PORTFOLIO_CONTENT = {
   "sam2": {
    "items": [
     {
-     "id": "is7smon",
+     "id": "ubiusj3",
      "type": "image",
-     "name": "FE_01.png",
-     "src": "images/FE_01.png",
+     "name": "FE_02.png",
+     "src": "images/FE_02.png",
      "x": 389,
      "y": 51,
      "w": 600,
-     "h": 847,
+     "h": 848,
      "rot": 0,
      "op": 1,
      "r": 0,
@@ -189,8 +189,8 @@ window.PORTFOLIO_CONTENT = {
      "type": "image",
      "name": "fe-sticker-01.png",
      "src": "images/fe-sticker-01.png",
-     "x": 825,
-     "y": 170,
+     "x": 839,
+     "y": 159,
      "w": 320,
      "h": 337,
      "rot": 15.2,

@@ -147,10 +147,10 @@ window.PORTFOLIO_CONTENT = {
   "sam2": {
    "items": [
     {
-     "id": "ubiusj3",
+     "id": "7r1ito1",
      "type": "image",
-     "name": "FE_02.png",
-     "src": "images/FE_02.png",
+     "name": "FE_03.png",
+     "src": "images/FE_03.png",
      "x": 389,
      "y": 51,
      "w": 600,
@@ -163,15 +163,15 @@ window.PORTFOLIO_CONTENT = {
      "bmode": "box",
      "bd": 16,
      "bc": "#f7f5ee",
-     "sh": 0.1
+     "sh": 0.05
     },
     {
      "id": "cqb5rwx",
      "type": "image",
      "name": "fe-sticker-02.png",
      "src": "images/fe-sticker-02.png",
-     "x": 821,
-     "y": 45,
+     "x": 847,
+     "y": 42,
      "w": 320,
      "h": 337,
      "rot": 0,
@@ -189,8 +189,8 @@ window.PORTFOLIO_CONTENT = {
      "type": "image",
      "name": "fe-sticker-01.png",
      "src": "images/fe-sticker-01.png",
-     "x": 839,
-     "y": 159,
+     "x": 847,
+     "y": 198,
      "w": 320,
      "h": 337,
      "rot": 15.2,

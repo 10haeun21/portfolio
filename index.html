@@ -136,7 +136,7 @@
   .folders { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 2; overflow: visible; pointer-events: none; }
   .folders .hit { fill: transparent; pointer-events: all; }
   .folders .shade { fill: #000; opacity: 0; transition: opacity .18s ease, transform .18s ease; }
-  .folders .lift { opacity: 0; transform-origin: 266px 2090px; transition: opacity .18s ease, transform .18s ease; }
+  .folders .lift { opacity: 0; transform-origin: 266px 2226px; transition: opacity .18s ease, transform .18s ease; }
   .folders .up .lift { opacity: 1; transform: translateY(-8px) scale(1.07); }
   .folders .up .shade { opacity: .4; transform: translateY(18px); }
   .page.editing .folders { display: none; }
@@ -427,10 +427,10 @@
 // 요소 = images 폴더의 이미지/영상 파일. 편집 내용은 '내보내기'로 content.js를 만들어 저장합니다.
 (function pages() {
   const AW = 1600, AH = 1000, DRAFT = 'portfolio-draft-v2';
-  // 문서 이미지 속 폴더 → 세부내용페이지. 좌표는 FE_01.png 원본(2480×3508) 기준, 폴더 간격 408
+  // 문서 이미지 속 폴더 → 세부내용페이지. 좌표는 FE_03.png 원본(2480×3508) 기준, 폴더 간격 408
   const FOLDER = { env: 'sam2', file: /^FE_\d+\.(png|jpe?g|webp)$/i, w: 2480, h: 3508, gap: 408,
     keys: ['fe-watch6', 'fe-budsfe', 'fe-s23fe', 'fe-tabs9fe', 'fe-tabs10fe'], names: ['Watch 6', 'Buds FE', 'S23 FE', 'Tab S9 FE', 'Tab S10 FE'],
-    d: 'M124 1871Q124 1851 144 1851H205C222 1851 230 1873.5 252 1873.5H388Q408 1873.5 408 1894V2070Q408 2090.5 387 2090.5H145Q124 2090.5 124 2070Z' };
+    d: 'M124 2007Q124 1987 144 1987H205C222 1987 230 2009.5 252 2009.5H388Q408 2009.5 408 2030V2206Q408 2226.5 387 2226.5H145Q124 2226.5 124 2206Z' };
   const KEYS = ['toss', 'sam1', 'sam2', ...FOLDER.keys];
   const isDetail = () => FOLDER.keys.includes(key);
   function folderLayer(src) {

@@ -6,10 +6,10 @@ window.PORTFOLIO_CONTENT = {
   "toss": {
    "items": [
     {
-     "id": "gy6t4s9",
+     "id": "u93ot56",
      "type": "image",
-     "name": "resume02.jpg",
-     "src": "images/resume02.jpg",
+     "name": "resume00.jpg",
+     "src": "images/resume00.jpg",
      "x": 410,
      "y": 58,
      "w": 600,
@@ -22,15 +22,15 @@ window.PORTFOLIO_CONTENT = {
      "bmode": "box",
      "bd": 16,
      "bc": "#f7f5ee",
-     "sh": 0
+     "sh": 0.05
     },
     {
      "id": "ybi5a4t",
      "type": "image",
      "name": "photo.jpg",
      "src": "images/photo.jpg",
-     "x": 952,
-     "y": 117,
+     "x": 906,
+     "y": 162,
      "w": 170,
      "h": 220,
      "rot": -4.6,

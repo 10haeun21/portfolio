@@ -141,7 +141,7 @@
   .folders .up .shade { opacity: .4; transform: translateY(18px); }
   .page.editing .folders { display: none; }
   .page:not(.editing) .vwrap.overfolder, .page:not(.editing) .vwrap.overfolder .item { cursor: pointer; }
-  .page.detail:not(.editing) .vwrap, .page.detail:not(.editing) .item { cursor: default; }
+  .page.detail:not(.editing) .vwrap.panning .item { cursor: grabbing; }
   .page.editing .art { outline: calc(1px * var(--inv, 1)) dashed rgba(255,255,255,.2); }
   .emptyhint { position: absolute; left: 0; right: 0; top: 46%; text-align: center; color: rgba(255,255,255,.45); font: 500 15px/1.6 system-ui, sans-serif; pointer-events: none; display: none; }
   .page.editing .emptyhint.on { display: block; }
@@ -628,11 +628,19 @@
     Promise.all(waits).then(show);
   }
   let vz = 1, vpx = 0, vpy = 0;   // 보기 모드 줌 배율 / 이동
+  let span = [0, AW];             // 보이는 캔버스의 좌우 범위
   function applyView() { art.style.transform = `translate(${vpx}px, ${vpy}px) scale(${s * vz})`; }
   function fit() {
     const vw = innerWidth, vh = innerHeight, aw = vw - (editing ? 280 : 40), ah = vh - (editing ? 90 : 40);
-    s = Math.max(0.15, Math.min(aw / AW, ah / AH));
-    vz = 1; vpx = 0; vpy = 0; applyView(); page.style.setProperty('--inv', 1 / s);
+    // 세부내용페이지: 요소가 캔버스(1600) 좌우로 나가면, 다 보이도록 캔버스를 넓혀 가운데에 맞춤
+    let left = 0, right = AW;
+    if (!editing && isDetail() && items().length) {
+      const lo = Math.min(...items().map(e => e.x)), hi = Math.max(...items().map(e => e.x + e.w));
+      if (lo < 0 || hi > AW) { left = lo - 80; right = hi + 80; }
+    }
+    span = [left, right];
+    s = Math.max(0.15, Math.min(aw / (right - left), ah / AH));
+    vz = 1; vpx = (AW / 2 - (left + right) / 2) * s; vpy = 0; applyView(); page.style.setProperty('--inv', 1 / s);
     $('vwrap').style.right = editing ? '244px' : '0'; $('vwrap').style.top = editing ? '56px' : '0';
   }
   addEventListener('resize', fit);
@@ -830,14 +838,14 @@
   function go(n) { cur = Math.max(0, Math.min(Math.max(0, total() - 1), n)); applyShow(); }
   let moved = false, pan = null;
   // 스크롤 = 줌인·줌아웃 (마우스 위치 기준), 배경을 끌면 화면 이동
-  const clampV = () => { const mx = AW * s * vz / 2, my = AH * s * vz / 2; vpx = Math.max(-mx, Math.min(mx, vpx)); vpy = Math.max(-my, Math.min(my, vpy)); };
+  const clampV = () => { const k = s * vz, my = AH * k / 2; vpx = Math.max((AW / 2 - span[1]) * k, Math.min((AW / 2 - span[0]) * k, vpx)); vpy = Math.max(-my, Math.min(my, vpy)); };
   page.addEventListener('wheel', ev => {
-    if (editing) return; ev.preventDefault(); if (isDetail()) return;
+    if (editing) return; ev.preventDefault();
     const r = vwrap.getBoundingClientRect(), cx = ev.clientX - r.left - r.width / 2, cy = ev.clientY - r.top - r.height / 2;
     const k = Math.exp(-ev.deltaY * (ev.ctrlKey ? 0.01 : 0.0015)), nz = Math.max(0.5, Math.min(4, vz * k)), f = nz / vz;
     vpx = cx - (cx - vpx) * f; vpy = cy - (cy - vpy) * f; vz = nz; clampV(); applyView();
   }, { passive: false });
-  vwrap.addEventListener('pointerdown', ev => { if (editing || isDetail() || ev.button !== 0 || ev.target.closest('.item:not(.text)')) return; pan = { x: ev.clientX, y: ev.clientY, px: vpx, py: vpy }; moved = false; });
+  vwrap.addEventListener('pointerdown', ev => { if (editing || ev.button !== 0 || (!isDetail() && ev.target.closest('.item:not(.text)'))) return; if (isDetail()) ev.preventDefault(); pan = { x: ev.clientX, y: ev.clientY, px: vpx, py: vpy }; moved = false; });
   addEventListener('pointermove', ev => {
     if (!pan) return; const dx = ev.clientX - pan.x, dy = ev.clientY - pan.y;
     if (!moved && Math.hypot(dx, dy) < 6) return; moved = true;

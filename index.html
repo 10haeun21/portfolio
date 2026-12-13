@@ -18,7 +18,7 @@
 
   /* 봉투: 실제 비율 2.1 : 1 / 1em = 봉투 높이의 1/56.25 */
   .env {
-    position: absolute; overflow: hidden; cursor: pointer; will-change: transform;
+    position: absolute; overflow: hidden; cursor: pointer;
     background-color: #232323; background-image: var(--noise);
     border-radius: 1.2em; color: #e6e6e6;
     box-shadow: 0 1.5em 3.5em rgba(0,0,0,.3), 0 .3em .8em rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.12);
@@ -62,7 +62,7 @@
   body { background: #070707; }
   .stage { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; overflow: hidden; }
   .stage.drag { cursor: grabbing; }
-  .canvas { position: absolute; left: 0; top: 0; will-change: transform; transform-origin: 0 0; }
+  .canvas { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
   .canvas .env {
     cursor: inherit;
     background-color: #262626;
@@ -360,7 +360,13 @@
     py = clampY(first ? vh * 0.33 - (oy + 0.55 * H) : vh / 2 - oldCy * CH * s); first = false;
     apply();
   }
-  function apply() { canvas.style.transform = `translate(${px}px, ${py}px) scale(${s})`; }
+  // will-change는 움직이는 동안만 켬: 멈추면 현재 배율로 다시 그려져서 확대해도 선명함
+  let sharpTimer = 0;
+  function apply() {
+    canvas.style.willChange = 'transform';
+    canvas.style.transform = `translate(${px}px, ${py}px) scale(${s})`;
+    clearTimeout(sharpTimer); sharpTimer = setTimeout(() => { canvas.style.willChange = ''; }, 180);
+  }
 
   // 마우스 드래그로 화면 이동 (놓은 뒤 살짝 미끄러지다 멈춤, 봉투 영역 가장자리에서 정지)
   let dragging = false, lx = 0, ly = 0, vx = 0, vy = 0, lt = 0;

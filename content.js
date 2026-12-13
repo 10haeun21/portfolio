@@ -67,14 +67,14 @@ window.PORTFOLIO_CONTENT = {
   "sam1": {
    "items": [
     {
-     "id": "2ewlf6l",
+     "id": "zil476a",
      "type": "image",
      "name": "fold-kv-001.jpg",
      "src": "images/fold-kv-001.jpg",
      "x": 345,
      "y": 60,
      "w": 600,
-     "h": 846,
+     "h": 848,
      "rot": 0,
      "op": 1,
      "r": 0,
@@ -83,17 +83,17 @@ window.PORTFOLIO_CONTENT = {
      "bmode": "box",
      "bd": 16,
      "bc": "#f7f5ee",
-     "sh": 0.7
+     "sh": 0
     },
     {
-     "id": "ulzc1ek",
+     "id": "t0lvvgs",
      "type": "image",
      "name": "fold-kv-002.jpg",
      "src": "images/fold-kv-002.jpg",
      "x": 960,
      "y": 60,
      "w": 600,
-     "h": 850,
+     "h": 849,
      "rot": 0,
      "op": 1,
      "r": 0,
